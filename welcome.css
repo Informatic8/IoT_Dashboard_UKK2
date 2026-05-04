@@ -1,0 +1,412 @@
+/* ── CONTAINER UTAMA ── */
+#welcomePage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  overflow-y: auto;
+  padding: 24px 16px 40px;
+}
+
+#welcomePage.fade-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+/* ── EFEK LATAR BELAKANG ── */
+.welcome-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.welcome-glow-1 {
+  position: absolute;
+  top: -200px;
+  left: -150px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+  animation: floatGlow1 18s ease-in-out infinite;
+}
+
+.welcome-glow-2 {
+  position: absolute;
+  bottom: -200px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,211,238,0.08) 0%, transparent 70%);
+  animation: floatGlow2 22s ease-in-out infinite;
+}
+
+.welcome-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── CARD UTAMA ── */
+.welcome-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(11,14,26,0.85);
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: 20px;
+  padding: 48px 56px 40px;
+  width: min(520px, 92vw);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(99,102,241,0.08),
+    0 0 60px rgba(99,102,241,0.08),
+    0 32px 80px rgba(0,0,0,0.5);
+  animation: cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dekorasi garis atas dan bawah card */
+.welcome-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--indigo), var(--cyan));
+  border-radius: 999px;
+}
+
+.welcome-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: 24px;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--indigo));
+  border-radius: 999px;
+}
+
+/* ── HEADER ── */
+.welcome-header {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: slideDown 0.6s 0.2s both;
+}
+
+.welcome-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.welcome-title-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--indigo-l);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.welcome-title {
+  font-family: var(--display);
+  font-size: clamp(30px, 6vw, 42px);
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, #fff 30%, var(--indigo-l) 70%, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.welcome-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 2px;
+}
+
+/* ── DIVIDER ── */
+.welcome-divider {
+  border: none;
+  border-top: 1px solid rgba(99,102,241,0.15);
+  margin: 0 0 28px;
+}
+
+/* ── INFO ROWS ── */
+.welcome-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+  animation: slideUp 0.6s 0.35s both;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(99,102,241,0.05);
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 10px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.info-row:hover {
+  border-color: rgba(99,102,241,0.25);
+  background: rgba(99,102,241,0.08);
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--indigo-dim);
+  border: 1px solid rgba(99,102,241,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.info-value {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── TOGGLE LDR ── */
+.ldr-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(99,102,241,0.05);
+  border: 1px solid rgba(99,102,241,0.1);
+  border-radius: 10px;
+}
+
+.ldr-toggle-row .info-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ldr-toggle-label {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ldr-toggle-hint {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+/* ── TOGGLE SWITCH ── */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle-state-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  min-width: 48px;
+  text-align: right;
+}
+
+.toggle-state-label.gelap  { color: var(--text3); }
+.toggle-state-label.terang { color: var(--yellow); }
+
+.toggle-switch {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.toggle-switch input { display: none; }
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.toggle-switch input:checked ~ .toggle-track {
+  background: rgba(250,204,21,0.25);
+  border-color: rgba(250,204,21,0.4);
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text3);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s;
+}
+
+.toggle-switch input:checked ~ .toggle-track .toggle-knob {
+  transform: translateX(24px);
+  background: var(--yellow);
+  box-shadow: 0 0 8px rgba(250,204,21,0.5);
+}
+
+/* ── TOMBOL MASUK ── */
+.btn-masuk {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--indigo) 0%, #4f46e5 50%, var(--cyan) 100%);
+  color: white;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(99,102,241,0.3);
+  animation: slideUp 0.6s 0.5s both;
+}
+
+.btn-masuk::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-masuk:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(99,102,241,0.45);
+}
+
+.btn-masuk:hover::before { opacity: 1; }
+.btn-masuk:active         { transform: translateY(0); }
+
+.btn-masuk-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ── FOOTER ── */
+.welcome-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text3);
+  animation: slideUp 0.6s 0.6s both;
+}
+
+/* ── CHIP KELOMPOK ── */
+.kelompok-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.2);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+}
+
+/* ── CURSOR BLINK ── */
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--cyan);
+  border-radius: 1px;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(32px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .welcome-card {
+    padding: 36px 24px 32px;
+  }
+}

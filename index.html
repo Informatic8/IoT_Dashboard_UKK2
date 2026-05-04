@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+
+<!-- ═══ HALAMAN SAMBUTAN ═══ -->
+<div id="welcomePage">
+  <div class="welcome-bg-grid"></div>
+  <div class="welcome-glow-1"></div>
+  <div class="welcome-glow-2"></div>
+  <div class="welcome-scanlines"></div>
+
+  <div class="welcome-card">
+    <!-- Header -->
+    <div class="welcome-header">
+      <div class="welcome-logo">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+          <rect x="2"  y="2"  width="12" height="12" rx="2" fill="#7c3aed" opacity="0.9"/>
+          <rect x="18" y="2"  width="12" height="12" rx="2" fill="#06b6d4" opacity="0.9"/>
+          <rect x="2"  y="18" width="12" height="12" rx="2" fill="#06b6d4" opacity="0.9"/>
+          <rect x="18" y="18" width="12" height="12" rx="2" fill="#7c3aed" opacity="0.4"/>
+          <circle cx="16" cy="16" r="3" fill="white" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="welcome-title-label">IoT Dashboard</div>
+      <div class="welcome-title">SELAMAT DATANG</div>
+      <div class="welcome-sub">SMK Negeri 2 Klaten</div>
+    </div>
+
+    <hr class="welcome-divider" />
+
+    <!-- Info rows -->
+    <div class="welcome-info">
+      <div class="info-row">
+        <div class="info-icon">👤</div>
+        <div class="info-content">
+          <div class="info-label">Nama</div>
+          <div class="info-value">Albiyan Cahya Pratama</div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon">🪪</div>
+        <div class="info-content">
+          <div class="info-label">NIS</div>
+          <div class="info-value" style="font-family:var(--mono); letter-spacing:2px;">23.07.0911</div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon">🏫</div>
+        <div class="info-content">
+          <div class="info-label">Kelas</div>
+          <div class="info-value">XII SIJA B</div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon">👥</div>
+        <div class="info-content">
+          <div class="info-label">Kelompok</div>
+          <div class="info-value">7</div>
+        </div>
+      </div>
+
+      <!-- Toggle LDR gelap/terang -->
+      <div class="ldr-toggle-row">
+        <div class="info-icon" id="ldrIconWelcome">🌙</div>
+        <div class="info-content">
+          <div>
+            <div class="ldr-toggle-label">Mode LDR</div>
+            <div class="ldr-toggle-hint">TOMBOL GELAP / TERANG</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="toggle-state-label gelap" id="ldrLabelWelcome">GELAP</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="ldrToggleWelcome" onchange="handleLdrToggle(this)" />
+              <div class="toggle-track">
+                <div class="toggle-knob"></div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tombol masuk -->
+    <button class="btn-masuk" onclick="masukDashboard()">
+      <div class="btn-masuk-inner">
+        <span>SELANJUTNYA</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </button>
+
+    <div class="welcome-footer">
+      Albiyan Cahya Pratama &nbsp;·&nbsp; Ujian Kompetensi Keahlian
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD (tersembunyi saat pertama) ═══ -->
+<div id="dashboardPage" style="display:none; opacity:0; transition: opacity 0.5s ease;">
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+  <div class="scanlines"></div>
+
+  <div class="layout">
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main class="main" id="mainContent">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="logo-mark">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="2"  y="2"  width="12" height="12" rx="2" fill="#7c3aed" opacity="0.9"/>
+              <rect x="18" y="2"  width="12" height="12" rx="2" fill="#06b6d4" opacity="0.9"/>
+              <rect x="2"  y="18" width="12" height="12" rx="2" fill="#06b6d4" opacity="0.9"/>
+              <rect x="18" y="18" width="12" height="12" rx="2" fill="#7c3aed" opacity="0.4"/>
+              <circle cx="16" cy="16" r="3" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="topbar-title-group">
+            <div class="topbar-title">IoT <span class="accent">Dashboard</span></div>
+            <div class="topbar-sub">SMK Negeri 2 Klaten</div>
+          </div>
+        </div>
+        <div class="topbar-center"></div>
+        <div class="topbar-right">
+          <div class="status-pill" id="statusBadge">
+            <span id="statusLabel">OFFLINE</span>
+          </div>
+          <div class="clock-block">
+            <div class="live-time" id="liveTime">--:--:--</div>
+            <div class="last-update" id="vTimeSub">Menunggu data...</div>
+          </div>
+          <button class="cfg-toggle-btn" id="cfgToggleBtn" onclick="toggleSidebar()" title="Pengaturan MQTT">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>MQTT</span>
+          </button>
+          <button class="cfg-toggle-btn btn-logout" onclick="keluarDashboard()" title="Kembali ke Halaman Utama">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>LOG OUT</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- SENSOR CARDS -->
+      <section class="sensor-grid">
+        <div class="sensor-card card-temp">
+          <div class="card-label">SUHU</div>
+          <div class="card-value" id="vTemp">
+            <span class="val-num">--</span><span class="val-unit">°C</span>
+          </div>
+          <div class="card-sub" id="subTemp">DHT11 · menunggu...</div>
+          <div class="card-icon-bg">🌡</div>
+          <div class="card-bar"><div class="card-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="sensor-card card-hum">
+          <div class="card-label">KELEMBABAN</div>
+          <div class="card-value" id="vHum">
+            <span class="val-num">--</span><span class="val-unit">%</span>
+          </div>
+          <div class="card-sub" id="subHum">DHT11 · menunggu...</div>
+          <div class="card-icon-bg">💧</div>
+          <div class="card-bar"><div class="card-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="sensor-card card-ldr">
+          <div class="card-label">CAHAYA LDR</div>
+          <div class="card-ldr-val" id="vLdr">
+            <span class="ldr-pill ldr-gelap">● MENUNGGU</span>
+          </div>
+          <div class="card-sub" id="subLdr">Sensor LDR · menunggu...</div>
+          <div class="card-icon-bg">☀</div>
+        </div>
+
+        <div class="sensor-card card-time">
+          <div class="card-label">LAST UPDATE</div>
+          <div class="card-value" id="vTime" style="font-size:20px;">--:--:--</div>
+          <div class="card-icon-bg">⏱</div>
+        </div>
+      </section>
+
+      <!-- RELAY CONTROL -->
+      <section class="panel relay-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-dot"></span>
+            <span class="panel-title">KONTROL RELAY</span>
+          </div>
+          <code class="panel-topic">smk/iot/control</code>
+        </div>
+        <div class="relay-grid" id="relayGrid"></div>
+        <div class="relay-all-btns">
+          <button class="btn-all btn-all-on"   onclick="sendAll('ALL_ON')">▶ SEMUA ON</button>
+          <button class="btn-all btn-all-off"  onclick="sendAll('ALL_OFF')">■ SEMUA OFF</button>
+          <button class="btn-all btn-all-auto" id="btnModeToggle" onclick="sendAll('TOGGLE_MODE')">🤖 AUTO</button>
+        </div>
+      </section>
+
+      <!-- LOG TABLE -->
+      <section class="panel log-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-dot" style="background:#a78bfa"></span>
+            <span class="panel-title">LOG MQTT</span>
+            <span class="log-badge" id="logRowCount">0 DATA</span>
+          </div>
+          <div class="log-controls">
+            <span class="log-live-dot"></span>
+            <span class="log-live-label">LIVE</span>
+            <button class="btn-download" onclick="downloadCSV()">⬇ UNDUH CSV</button>
+            <button class="btn-clear"    onclick="clearLog()">BERSIHKAN</button>
+          </div>
+        </div>
+
+        <div class="log-table-wrap">
+          <table class="log-table" id="logTable">
+            <thead>
+              <tr>
+                <th class="col-no">NO</th>
+                <th class="col-suhu">SUHU (°C)</th>
+                <th class="col-hum">KELEMBABAN (%)</th>
+                <th class="col-ldr">LDR</th>
+                <th class="col-update">LAST UPDATE</th>
+              </tr>
+            </thead>
+            <tbody id="logBody">
+              <tr class="log-placeholder-row">
+                <td colspan="5">
+                  <span class="log-placeholder">// Menunggu koneksi MQTT...</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Albiyan Cahya Pratama</span>
+        <span class="footer-sep">·</span>
+        <span>Ujian Kompetensi Keahlian</span>
+      </footer>
+    </main>
+
+    <!-- ═══ SIDEBAR CONFIG ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-tab" onclick="toggleSidebar()" title="Pengaturan MQTT">
+        <span style="font-size:17px">⚙</span>
+        <span style="writing-mode:vertical-rl;font-size:9px;letter-spacing:2px;margin-top:2px;font-family:'Fira Code',monospace">MQTT</span>
+      </button>
+
+      <div class="sidebar-inner" id="sidebarInner">
+        <div class="sidebar-brand">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <rect x="2"  y="2"  width="12" height="12" rx="2" fill="#7c3aed"/>
+            <rect x="18" y="2"  width="12" height="12" rx="2" fill="#06b6d4"/>
+            <rect x="2"  y="18" width="12" height="12" rx="2" fill="#06b6d4"/>
+            <rect x="18" y="18" width="12" height="12" rx="2" fill="#7c3aed" opacity="0.4"/>
+          </svg>
+          <span class="brand-label">MQTT CONFIG</span>
+          <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <div class="cfg-section">
+          <div class="cfg-section-title">BROKER</div>
+          <div class="cfg-field">
+            <label>WSS URL</label>
+            <input id="cfgBroker" value="wss://f20e32f732c64fff95fc5b3f6c7c1180.s1.eu.hivemq.cloud:8884/mqtt" />
+          </div>
+          <div class="cfg-field">
+            <label>USERNAME</label>
+            <input id="cfgUser" value="Albiyan_IoT" />
+          </div>
+          <div class="cfg-field">
+            <label>PASSWORD</label>
+            <input id="cfgPass" type="password" value="Albiyan123" />
+          </div>
+        </div>
+
+        <div class="cfg-section">
+          <div class="cfg-section-title">TOPICS</div>
+          <div class="cfg-field">
+            <label>SUBSCRIBE</label>
+            <input id="cfgSub" value="smk/iot/sensor" />
+          </div>
+          <div class="cfg-field">
+            <label>PUBLISH</label>
+            <input id="cfgPub" value="smk/iot/control" />
+          </div>
+        </div>
+
+        <button class="btn-connect" id="btnConn" onclick="toggleConnect()">
+          <span class="btn-conn-dot"></span>
+          <span id="btnConnLabel">HUBUNGKAN</span>
+        </button>
+
+        <div class="sidebar-footer">SMK SIJA · IoT · HiveMQ</div>
+      </div>
+    </aside>
+
+  </div><!-- /.layout -->
+
+  <!-- Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+</div><!-- /#dashboardPage -->
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+<script src="app.js"></script>
+<script src="welcome.js"></script>
+
+</body>
+</html>
